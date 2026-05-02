@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="HMS" default="run" basedir=".">
+    <!-- Minimal Ant build so NetBeans can Build/Run -->
+
+    <property file="nbproject/project.properties"/>
+
+    <property name="build.classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="dist.jar" value="${dist.dir}/HotelManagementSystem.jar"/>
+    <property name="src.dir" value="src"/>
+    <property name="main.class" value="hotel.management.Main"/>
+
+    <path id="project.classpath">
+        <pathelement location="${build.classes.dir}"/>
+        <!-- NetBeans property points at lib\mysql-connector-j-8.4.0.jar -->
+        <pathelement location="${file.reference.mysql-connector-j-8.4.0.jar}"/>
+    </path>
+
+    <target name="clean">
+        <delete dir="${build.dir}" quiet="true"/>
+        <delete dir="${dist.dir}" quiet="true"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="${build.classes.dir}"/>
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               encoding="${source.encoding}"
+               includeantruntime="false"
+               release="17"
+               classpathref="project.classpath"/>
+    </target>
+
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="hotel.Main"/>
+            </manifest>
+            <zipfileset src="lib/mysql-connector-j-8.4.0.jar" excludes="META-INF/*.SF, META-INF/*.DSA, META-INF/*.RSA"/>
+        </jar>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath refid="project.classpath"/>
+        </java>
+    </target>
+</project>
+
